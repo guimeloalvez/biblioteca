@@ -15,19 +15,12 @@ class LivroRepository {
     return livro;
   }
   async update(id: string, dados: CreateLivro) {
-    const [livroAtualizado] = await db("livro")
-      .where({ id })
-      .update(dados)
-      .returning("*");
+    const [livroAtualizado] = await db("livro").where({ id }).update(dados).returning("*");
     return livroAtualizado;
   }
   async delete(id: string) {
-    const [livroDeletado] = await db("livro")
-      .where({ id })
-      .del()
-      .returning("*");
-    return {
-      livro_deletado: {
+    const [livroDeletado] = await db("livro").where({ id }).del().returning("*");
+    return { livro_deletado: {
         status: "Ok",
         message: "Livro deletado com sucesso",
         livroDeletado,
